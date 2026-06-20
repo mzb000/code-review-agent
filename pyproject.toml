@@ -1,0 +1,54 @@
+[project]
+name = "ai-code-review-agent"
+version = "1.0.0"
+description = "Advanced AI-powered code review agent with multi-language support"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "AI Code Review Team", email = "team@ai-code-review.com" },
+]
+requires-python = ">=3.10"
+dependencies = [
+    "typer>=0.9.0",
+    "rich>=13.0.0",
+    "fastapi>=0.100.0",
+    "uvicorn[standard]>=0.23.0",
+    "pydantic>=2.0.0",
+    "pyyaml>=6.0",
+    "openai>=1.0.0",
+    "sqlalchemy[asyncio]>=2.0.0",
+    "httpx>=0.25.0",
+    "aiofiles>=23.0.0",
+]
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=0.10.0"]
+google = ["google-generativeai>=0.3.0"]
+redis = ["redis>=5.0.0"]
+dev = ["pytest>=7.0.0", "pytest-asyncio>=0.21.0", "ruff>=0.1.0", "mypy>=1.0.0"]
+all = ["ai-code-review-agent[anthropic,google,redis,dev]"]
+
+[project.scripts]
+ai-code-review = "src.cli.main:cli"
+
+[build-system]
+requires = ["setuptools>=68.0.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

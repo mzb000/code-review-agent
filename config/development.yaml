@@ -1,0 +1,14 @@
+agent:
+  debug: true
+  log_level: DEBUG
+  llm:
+    provider: openai
+    model: gpt-4
+    temperature: 0.5
+  cache:
+    ttl_seconds: 60
+  review:
+    parallel_reviews: false
+
+logging:
+  level: DEBUG

@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ai-review-config
+data:
+  config.yaml: |
+    agent:
+      llm:
+        provider: openai
+        model: gpt-4
+      review:
+        max_line_length: 120
+        parallel_reviews: true
+        max_concurrent_reviews: 5
+      report:
+        formats: [json, html]
+      cache:
+        enabled: true
+        ttl_seconds: 3600

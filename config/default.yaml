@@ -1,0 +1,65 @@
+agent:
+  name: "AI Code Review Agent"
+  version: "1.0.0"
+
+  llm:
+    provider: ${LLM_PROVIDER:-openai}
+    model: ${LLM_MODEL:-gpt-4}
+    api_key: ${OPENAI_API_KEY}
+    temperature: 0.3
+    max_tokens: 4096
+    timeout: 60
+    retry_count: 3
+
+  review:
+    max_line_length: 120
+    ignore_patterns:
+      - "*.min.*"
+      - "*.lock"
+      - "package-lock.json"
+      - "yarn.lock"
+      - "*.pyc"
+      - "__pycache__"
+      - ".git"
+      - "node_modules"
+      - "venv"
+      - ".venv"
+    severity_levels: [critical, high, medium, low, info]
+    enable_auto_fix: false
+    parallel_reviews: true
+    max_concurrent_reviews: 5
+
+  report:
+    formats: [console, json, html]
+    output_dir: data/reports
+    include_suggestions: true
+    include_metrics: true
+
+  cache:
+    enabled: true
+    ttl_seconds: 3600
+    backend: redis
+    redis_url: ${REDIS_URL:-redis://localhost:6379/0}
+
+  integrations:
+    git_providers: [github, gitlab, bitbucket]
+    ci_cd: [jenkins, github_actions]
+    notifications: [slack, discord, email]
+
+analyzers:
+  enabled:
+    - code_quality
+    - security
+    - performance
+    - style
+    - best_practices
+    - complexity
+    - dependencies
+  custom_rules_dir: config/rules
+
+logging:
+  level: ${LOG_LEVEL:-INFO}
+  format: "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s"
+  file: data/logs/agent.log
+  max_size_mb: 10
+  backup_count: 5

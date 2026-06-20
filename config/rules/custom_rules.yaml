@@ -1,0 +1,24 @@
+rules:
+  - id: CUSTOM-001
+    name: "No Hardcoded URLs"
+    category: security
+    severity: medium
+    pattern: "(?i)https?://(?:localhost|127\\.0\\.0\\.1|0\\.0\\.0\\.0)"
+    message: "Hardcoded localhost URL detected - use configuration variable"
+    languages: [python, javascript, java]
+
+  - id: CUSTOM-002
+    name: "Logging Best Practice"
+    category: best_practice
+    severity: low
+    pattern: "print\\("
+    message: "Use logging module instead of print() for production code"
+    languages: [python]
+
+  - id: CUSTOM-003
+    name: "Type Annotations Required"
+    category: style
+    severity: medium
+    pattern: "^def \\w+\\([^)]*\\):"
+    message: "Function missing return type annotation"
+    languages: [python]

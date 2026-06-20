@@ -1,0 +1,18 @@
+agent:
+  debug: false
+  log_level: INFO
+  llm:
+    provider: openai
+    model: gpt-4
+    temperature: 0.2
+    timeout: 120
+    retry_count: 5
+  cache:
+    enabled: true
+    ttl_seconds: 7200
+  review:
+    parallel_reviews: true
+    max_concurrent_reviews: 10
+
+logging:
+  level: INFO

@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-code-review-agent
+  labels:
+    app: ai-code-review-agent
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ai-code-review-agent
+  template:
+    metadata:
+      labels:
+        app: ai-code-review-agent
+    spec:
+      containers:
+        - name: api
+          image: ai-code-review-agent:latest
+          command: ["uvicorn", "src.api.app:create_app", "--host", "0.0.0.0", "--port", "8000"]
+          ports:
+            - containerPort: 8000
+          env:
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: ai-review-secrets
+                  key: openai-api-key
+            - name: REDIS_URL
+              value: redis://redis-service:6379/0
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+          volumeMounts:
+            - name: data-volume
+              mountPath: /app/data
+      volumes:
+        - name: data-volume
+          persistentVolumeClaim:
+            claimName: ai-review-data-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ai-code-review-service
+spec:
+  selector:
+    app: ai-code-review-agent
+  ports:
+    - port: 80
+      targetPort: 8000
+  type: LoadBalancer
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ai-review-data-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi

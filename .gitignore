@@ -1,0 +1,63 @@
+# Node
+node_modules/
+package-lock.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Claude
+.claude/
+
+# IDE
+.idea/
+*.swp
+*.swo
+*~
+.vscode/settings.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# AI Code Review Agent
+data/cache/*
+data/logs/*
+data/reports/*
+!data/cache/.gitkeep
+!data/logs/.gitkeep
+!data/reports/.gitkeep
+
+# Virtual Environment
+venv/
+.venv/
+virtualenv/
+
+# Docker
+.docker/
+
+# Database
+*.db
+*.sqlite3
+
+# Backup files
+*.bak
+*.orig
+
+# Config
+config/local.yaml
+config/*.local.yaml
+
+# Reports output
+data/reports/*.html
+data/reports/*.sarif
